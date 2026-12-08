@@ -6,8 +6,8 @@
   <!-- Politique de sécurité : l'application ne peut parler qu'à Google (connecteur, Sheets, Gemini) et GitHub (publication du site).
        Un script malveillant ne pourrait donc pas envoyer les clés et jetons enregistrés ailleurs. Pas d'objet, de formulaire ni de base modifiable. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline' data:; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; frame-src https://www.google.com https://maps.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://sheets.googleapis.com https://generativelanguage.googleapis.com https://api.openai.com https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
-  <title>Gestyria v321</title>
-  <meta name="application-name" content="Gestyria v321" />
+  <title>Gestyria v322</title>
+  <meta name="application-name" content="Gestyria v322" />
   <!-- Application installable (PWA) : icône, plein écran, barre du haut colorée. Chemins relatifs : valables à la racine du site. -->
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#325032" />
@@ -9404,7 +9404,7 @@ footer{background:#111}
     "src/core/app.ts"() {
       "use strict";
       APP_NAME = "Gestyria";
-      APP_VERSION = "321";
+      APP_VERSION = "322";
       APP_VERSION_LABEL = `v${APP_VERSION}`;
       APP_FULL_NAME = `${APP_NAME} ${APP_VERSION_LABEL}`;
     }
@@ -19838,7 +19838,7 @@ ${body}
   }
   function getAppsScriptCode() {
     return `// =========================================================================
-// CONNECTEUR UNIVERSEL GOOGLE SHEETS & PLANNING - GESTYRIA (V45)
+// CONNECTEUR UNIVERSEL GOOGLE SHEETS & PLANNING - GESTYRIA (V46)
 // =========================================================================
 // Instructions d'installation (1 minute) :
 // 1. Dans votre Google Sheet, allez dans : Extensions > Apps Script
@@ -19918,6 +19918,7 @@ ${body}
 // V22 : RGPD. Outil (Param\xE9trage > Donn\xE9es personnelles) qui compte puis supprime, dans les onglets
 // Livret_Messages et Repas_Commandes, les lignes d'une personne ou plus anciennes qu'une dur\xE9e. Aucune nouvelle autorisation.
 // V23 : phototh\xE8que du site web. Les photos du module Site web sont rang\xE9es dans un dossier Google Drive priv\xE9 "Gestyria - Phototh\xE8que du site" (envoi "uploadDocument" avec folder = "site"). Aucune nouvelle autorisation.
+// V46 : ANTI-SPAM. Les adresses e-mail en \xAB .my.id \xBB sont refus\xE9es par les formulaires publics (livret, site, repas) avec un message invitant \xE0 utiliser une autre adresse ou le t\xE9l\xE9phone. Les messages publics contenant un lien sont rang\xE9s dans \xAB Spam \xBB sans e-mail de notification. Bouton \xAB Spam \xBB dans l'application : l'exp\xE9diteur et les copies du m\xEAme texte sont ensuite rang\xE9s dans \xAB Spam \xBB. Les liens re\xE7us sont rendus non cliquables. Aucune nouvelle autorisation : coller le code et red\xE9ployer une nouvelle version.
 // V45 : R\xC9PONSES DES CLIENTS PAR E-MAIL (facultatif). Le connecteur lit dans Gmail les r\xE9ponses des clients \xE0 qui il a \xE9crit et les ajoute \xE0 leur conversation. Il ne cherche QUE les messages venant des adresses de ces clients, jamais le reste de la bo\xEEte, et ne modifie ni ne supprime rien. NOUVELLE AUTORISATION (Google la nomme \xAB Lire, r\xE9diger, envoyer et supprimer d\xE9finitivement tous vos e-mails \xBB, c'est la seule autorisation Gmail que propose Apps Script ; ce code ne fait que lire) : apr\xE8s avoir coll\xE9 ce code, choisissez la fonction "autoriserGmail" dans la liste, cliquez sur \xAB Ex\xE9cuter \xBB et acceptez, puis D\xE9ployer > G\xE9rer les d\xE9ploiements > crayon > Nouvelle version > D\xE9ployer. Action "conversationsSync" r\xE9serv\xE9e \xE0 l'administratrice, et rel\xE8ve automatique toutes les heures. Sans cette \xE9tape rien ne change : la V44 suffit.
 // V44 : CONVERSATIONS AVEC LES CLIENTS. Onglet \xAB Conversations \xBB du Google Sheet : chaque e-mail envoy\xE9 au client (accus\xE9 de r\xE9ception, confirmation, refus, rappels, e-mail avant l'arriv\xE9e, demande d'avis, message libre) y est inscrit avec sa date ; actions "conversations" (lecture), "conversationSend" (message libre ou message type) et "conversationNote" (note : appel, WhatsApp\u2026), r\xE9serv\xE9es \xE0 l'administratrice ; bloc \xAB Pour poursuivre la conversation \xBB (r\xE9pondre, t\xE9l\xE9phone, bouton WhatsApp) dans les e-mails, r\xE9gl\xE9 dans Site web > R\xE9glages. Aucune nouvelle autorisation : coller le code et red\xE9ployer une nouvelle version.
 // V43 : PAIEMENT DE L'ACOMPTE EN LIGNE (facultatif, Stripe). L'\xE9tablissement ouvre son compte Stripe et colle une cl\xE9 restreinte dans l'application ; elle reste dans ce connecteur. \xC0 la confirmation d'une r\xE9servation du site, un lien de paiement au montant exact de l'acompte est ajout\xE9 \xE0 l'e-mail du client ; le connecteur interroge ensuite Stripe et signale \xE0 l'application que l'acompte est re\xE7u (rappels arr\xEAt\xE9s, e-mail \xE0 l'\xE9tablissement). Aucune nouvelle autorisation normalement ; si Google en demande une, lancer la fonction autoriserStripe.
@@ -20663,7 +20664,7 @@ function doPost(e) {
 // V10 : ACC\xC8S D\xC9DI\xC9 DES PERSONNES, PHOTOS (GOOGLE DRIVE), RAPPELS PAR E-MAIL, CL\xC9
 // =========================================================================
 
-var CONNECTOR_VERSION = 45;
+var CONNECTOR_VERSION = 46;
 var ADMIN_KEY_PROP = "CLE_ADMIN";
 var PHOTO_FOLDER_PROP = "DOSSIER_PHOTOS_MENAGE";
 var PHOTO_FOLDER_NAME = "Gestyria - Photos m\xE9nage";
@@ -21947,6 +21948,85 @@ function bookRateLimitReached_() {
   return false;
 }
 
+// =========================================================================
+// V46 : ANTI-SPAM DES FORMULAIRES PUBLICS
+// =========================================================================
+
+var BLOCKED_EMAIL_ENDINGS = [".my.id"];
+var SPAM_RULES_PROP = "SPAM_REGLES";
+
+function emailOf_(v) {
+  var m = textOf_(v).toLowerCase().match(/[^\\s<>(),;:"]+@[a-z0-9.-]+\\.[a-z]{2,}/);
+  return m ? m[0].replace(/\\.+$/, "") : "";
+}
+
+function blockedDomainResponse_(contacts, settings) {
+  var blocked = "";
+  contacts.forEach(function(c) {
+    var domain = textOf_(c).toLowerCase().match(/@\\s*([a-z0-9.-]+)/);
+    if (!domain) return;
+    var host = "." + domain[1].replace(/\\.+$/, "");
+    BLOCKED_EMAIL_ENDINGS.forEach(function(end) { if (host.slice(-end.length) === end) blocked = end; });
+  });
+  if (!blocked) return null;
+  var phone = textOf_(settings && settings.establishment && settings.establishment.phone).trim();
+  return {
+    status: "error", code: "domaine_refuse",
+    message: "Les adresses e-mail se terminant par \xAB " + blocked + " \xBB ne sont pas autoris\xE9es. Merci de nous contacter avec une autre adresse e-mail ou par t\xE9l\xE9phone" + (phone ? " au " + phone : "") + "."
+  };
+}
+
+var LINK_PATTERN_ = /(h(?:tt|xx)ps?:\\/\\/|www(?:\\.|\\[\\.\\])|\\b[a-z0-9-]+(?:\\.|\\[\\.\\])(?:com|net|org|online|site|xyz|top|info|shop|link|click|live|store|ru|cn|io)\\b\\/)/i;
+
+function hasLink_(text) {
+  return LINK_PATTERN_.test(textOf_(text));
+}
+
+// Lien rendu non cliquable (application, Google Sheet, e-mail) : http://site.com devient hxxp://site[.]com
+function defang_(text) {
+  var host = function(h) { return h.replace(/\\./g, "[.]"); };
+  return textOf_(text)
+    .replace(/\\bhttp(s?):\\/\\/([^\\s\\/?#]+)/gi, function(all, s, h) { return "hxxp" + s + "://" + host(h); })
+    .replace(/(^|[^@a-z0-9.\\/\\-\\]])((?:[a-z0-9-]+\\.)+[a-z]{2,})(?=\\/)/gi, function(all, before, h) { return before + host(h); })
+    .replace(/\\bwww\\./gi, "www[.]");
+}
+
+// Empreinte d'un texte sans ses liens ni ses chiffres : reconna\xEEt le m\xEAme message renvoy\xE9 avec une autre adresse
+function spamPrint_(message) {
+  var text = textOf_(message).toLowerCase()
+    .replace(/(h(?:tt|xx)ps?:\\/\\/|www)\\S+/g, " ")
+    .replace(/[^a-z\xE0-\xF6\xF8-\xFF]+/g, "");
+  if (text.length < 40) return "";
+  var a = 5381, b = 52711;
+  for (var i = 0; i < text.length; i++) {
+    var c = text.charCodeAt(i);
+    a = ((a * 33) ^ c) >>> 0;
+    b = ((b * 31) + c) >>> 0;
+  }
+  return a.toString(36) + "-" + b.toString(36) + "-" + text.length;
+}
+
+function spamRules_() {
+  var rules = {};
+  try { rules = JSON.parse(PropertiesService.getScriptProperties().getProperty(SPAM_RULES_PROP) || "{}") || {}; } catch(err) {}
+  return { emails: listOf_(rules.emails), prints: listOf_(rules.prints) };
+}
+
+function saveSpamRules_(rules) {
+  rules.emails = rules.emails.slice(-150);
+  rules.prints = rules.prints.slice(-60);
+  // Une propri\xE9t\xE9 de script est limit\xE9e \xE0 9 Ko : les plus anciennes adresses partent en premier
+  while (JSON.stringify(rules).length > 8500 && rules.emails.length) rules.emails.shift();
+  PropertiesService.getScriptProperties().setProperty(SPAM_RULES_PROP, JSON.stringify(rules));
+}
+
+function knownSpam_(contact, message) {
+  var rules = spamRules_();
+  var email = emailOf_(contact);
+  var print = spamPrint_(message);
+  return (!!email && rules.emails.indexOf(email) >= 0) || (!!print && rules.prints.indexOf(print) >= 0);
+}
+
 // Message ou questionnaire envoy\xE9 depuis la page publique du livret
 function receiveBookMessage_(data) {
   var ctx = bookContext_(data.id, data.v, data.r);
@@ -21998,6 +22078,13 @@ function receiveBookMessage_(data) {
   } else if (!message || !contact) {
     return { status: "error", message: "Indiquez votre message et un moyen de vous r\xE9pondre (e-mail ou t\xE9l\xE9phone)." };
   }
+  var refusedDomain = blockedDomainResponse_([contact], ctx.settings);
+  if (refusedDomain) return refusedDomain;
+  // Exp\xE9diteur ou texte d\xE9j\xE0 class\xE9 en spam, ou lien envoy\xE9 par une personne sans lien voyageurs : rang\xE9 dans \xAB Spam \xBB
+  var spam = kind !== "checkin" && (knownSpam_(contact, message) || (!ctx.guest && hasLink_([name, contact, subject, message].join(" "))));
+  name = defang_(name);
+  subject = defang_(subject);
+  message = defang_(message);
   if (bookRateLimitReached_()) {
     return { status: "error", code: "trop_de_messages", message: "Trop de messages re\xE7us en peu de temps : r\xE9essayez plus tard ou appelez-nous." };
   }
@@ -22013,14 +22100,14 @@ function receiveBookMessage_(data) {
   var typeLabel = kind === "survey" ? "Questionnaire" : kind === "guestbook" ? "Livre d'or" : kind === "checkin" ? "Pr\xE9-enregistrement" : "Demande";
   var row = [
     Utilities.formatDate(now, "Europe/Paris", "yyyy-MM-dd HH:mm"), typeLabel,
-    name, kind === "guestbook" ? "" : contact, kind === "guestbook" ? "" : subject, message, notes, ctx.guest ? "Voyageurs" : "Public", "Nouveau", id,
+    name, kind === "guestbook" ? "" : contact, kind === "guestbook" ? "" : subject, message, notes, ctx.guest ? "Voyageurs" : "Public", spam ? "Spam" : "Nouveau", id,
     JSON.stringify({ at: now.toISOString(), kind: kind, ratings: ratings, labels: labels, consent: consent, reservationId: kind === "checkin" ? String(ctx.stay.reservation.id) : "", checkin: checkin })
   ];
   var sheet = bookSheet_(ctx.ss);
   // Format texte : un message qui commence par \xAB = \xBB n'est jamais pris pour une formule
   sheet.getRange(sheet.getLastRow() + 1, 1, 1, row.length).setNumberFormat("@").setValues([row]);
 
-  if (ctx.pub.notify !== false) {
+  if (!spam && ctx.pub.notify !== false) {
     try {
       var estName = textOf_(ctx.settings.establishment && ctx.settings.establishment.name) || "Mon \xE9tablissement";
       var to = adminRecipient_(cleanText_(ctx.pub.notifyEmail, 200), ctx.settings);
@@ -22068,7 +22155,7 @@ function bookMessages_() {
         name: textOf_(r[2]), contact: textOf_(r[3]), subject: textOf_(r[4]), message: textOf_(r[5]),
         ratings: isObject_(detail.ratings) ? detail.ratings : {}, labels: isObject_(detail.labels) ? detail.labels : {},
         consent: detail.consent === true,
-        guest: /voyageur/i.test(textOf_(r[7])), status: /affich/i.test(textOf_(r[8])) ? "published" : /trait/i.test(textOf_(r[8])) ? "done" : "new"
+        guest: /voyageur/i.test(textOf_(r[7])), status: /spam/i.test(textOf_(r[8])) ? "spam" : /affich/i.test(textOf_(r[8])) ? "published" : /trait/i.test(textOf_(r[8])) ? "done" : "new"
       });
     });
   }
@@ -22085,6 +22172,34 @@ function setBookMessageStatus_(ids, status) {
   if (sheet && sheet.getLastRow() > 1) {
     var n = sheet.getLastRow() - 1;
     var rows = sheet.getRange(2, 1, n, BOOK_HEADERS.length).getValues();
+    // V46 : \xAB Spam \xBB m\xE9morise l'exp\xE9diteur et le texte ; sortir un message du spam les oublie
+    var rules = spamRules_();
+    var emails = {};
+    var prints = {};
+    var touched = false;
+    for (var k = 0; k < n; k++) {
+      if (!wanted[textOf_(rows[k][9])]) continue;
+      if (status !== "spam" && !/spam/i.test(textOf_(rows[k][8]))) continue;
+      var email = emailOf_(rows[k][3]);
+      var print = spamPrint_(rows[k][5]);
+      if (email) emails[email] = true;
+      if (print) prints[print] = true;
+      touched = true;
+    }
+    if (touched) {
+      rules.emails = rules.emails.filter(function(x) { return !emails[x]; });
+      rules.prints = rules.prints.filter(function(x) { return !prints[x]; });
+      if (status === "spam") {
+        rules.emails = rules.emails.concat(Object.keys(emails));
+        rules.prints = rules.prints.concat(Object.keys(prints));
+        // Les autres messages d\xE9j\xE0 re\xE7us du m\xEAme exp\xE9diteur (ou au m\xEAme texte) suivent
+        for (var j = 0; j < n; j++) {
+          if (/affich|spam/i.test(textOf_(rows[j][8]))) continue;
+          if (emails[emailOf_(rows[j][3])] || prints[spamPrint_(rows[j][5])]) wanted[textOf_(rows[j][9])] = true;
+        }
+      }
+      saveSpamRules_(rules);
+    }
     for (var i = 0; i < n; i++) {
       if (!wanted[textOf_(rows[i][9])]) continue;
       if (status === "published") {
@@ -22096,7 +22211,7 @@ function setBookMessageStatus_(ids, status) {
           continue;
         }
       }
-      sheet.getRange(i + 2, 9).setValue(status === "published" ? "Affich\xE9" : status === "done" ? "Trait\xE9" : "Nouveau");
+      sheet.getRange(i + 2, 9).setValue(status === "published" ? "Affich\xE9" : status === "done" ? "Trait\xE9" : status === "spam" ? "Spam" : "Nouveau");
       changed++;
     }
   }
@@ -22334,7 +22449,11 @@ function receiveMealOrder_(data) {
   var name = cleanText_(data.name, 80) || (res ? textOf_(res.guestName).slice(0, 80) : "");
   var contact = cleanText_(data.contact, 120);
   if (!res && (!name || !contact)) return { status: "error", message: "Indiquez votre nom et un moyen de vous joindre (e-mail ou t\xE9l\xE9phone)." };
-  var message = cleanText_(data.message, 1000);
+  var refusedDomain = blockedDomainResponse_([contact], ctx.settings);
+  if (refusedDomain) return refusedDomain;
+  if (!res && knownSpam_(contact, data.message)) return { status: "success", version: CONNECTOR_VERSION, orders: [] };
+  name = defang_(name);
+  var message = defang_(cleanText_(data.message, 1000));
   var time = /^\\d{2}:\\d{2}$/.test(textOf_(data.time)) ? textOf_(data.time) : "";
 
   var existing = readOrders_(ctx.ss);
@@ -23661,6 +23780,10 @@ function receiveSiteRequest_(data) {
   if (!day.test(arrival) || !day.test(departure) || arrival < today || departure < arrival || (kind === "stay" && departure <= arrival)) {
     return { status: "error", code: "dates_invalides", message: "V\xE9rifiez vos dates." };
   }
+  var refusedDomain = blockedDomainResponse_([contact, isObject_(data.police) ? data.police.email : ""], settings);
+  if (refusedDomain) return refusedDomain;
+  // Exp\xE9diteur class\xE9 en spam : r\xE9ponse habituelle, mais rien n'est enregistr\xE9 ni envoy\xE9
+  if (knownSpam_(contact, data.message)) return { status: "success", version: CONNECTOR_VERSION, mode: "validation" };
   var roomId = cleanText_(data.roomId, 60).toLowerCase();
   var roomName = "";
   var adults = Math.max(0, Math.min(30, Math.round(Number(data.adults) || 0)));
@@ -23711,7 +23834,7 @@ function receiveSiteRequest_(data) {
   var id = "q" + now.getTime().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
   var d = {
     at: now.toISOString(), kind: kind, roomId: roomId, roomName: roomName, arrival: arrival, departure: departure, adults: adults, children: children,
-    name: name, contact: contact, message: cleanText_(data.message, 2000), recap: cleanText_(data.recap, 3000), total: num(payload.total),
+    name: defang_(name), contact: contact, message: defang_(cleanText_(data.message, 2000)), recap: defang_(cleanText_(data.recap, 3000)), total: num(payload.total),
     payload: { roomAmount: num(payload.roomAmount), tax: num(payload.tax), total: num(payload.total), discPct: num(payload.discPct), discKind: cleanText_(payload.discKind, 10), sup: sup },
     mode: mode, nationality: nationality, police: police
   };
@@ -24798,7 +24921,7 @@ function conversationsSync_(force) {
     lock.releaseLock();
   }
 }
-// ===== FIN DU CONNECTEUR (V45) : si cette ligne n'est pas tout en bas dans Apps Script, le code coll\xE9 est incomplet. =====
+// ===== FIN DU CONNECTEUR (V46) : si cette ligne n'est pas tout en bas dans Apps Script, le code coll\xE9 est incomplet. =====
 `;
   }
   var SPREADSHEET_ID_STORAGE_KEY, AUTO_SYNC_STORAGE_KEY, APPS_SCRIPT_STORAGE_KEY, SHEET_PULLED_KEY, SHEET_PENDING_KEY, SHEET_REVISION_KEY, SHEET_CONFLICT_MESSAGE, SHEET_NOT_PULLED_MESSAGE;
@@ -39792,11 +39915,15 @@ ${stock.map((s) => `- ${s.name}${s.place ? ` (${s.place})` : ""} : ${String(s.ga
       labels: m.labels && typeof m.labels === "object" ? m.labels : {},
       guest: !!m.guest,
       consent: m.consent === true,
-      status: m.status === "published" ? "published" : m.status === "done" ? "done" : "new"
+      status: m.status === "published" || m.status === "done" || m.status === "spam" ? m.status : "new"
     }));
   }
   async function setBookMessagesStatus(ids, status2) {
-    if (status2 === "published") await requireV12();
+    if (status2 === "spam") {
+      if ((await connectorInfo()).version < 46) {
+        throw new Error("Pour classer en spam, mettez d'abord \xE0 jour le connecteur Google (V46) puis red\xE9ployez-le.");
+      }
+    } else if (status2 === "published") await requireV12();
     else await requireV11();
     const res2 = await connectorPost({ action: "livretMessageStatus", ids, status: status2 });
     if (status2 === "published" && (res2.changed || 0) === 0) {
@@ -40803,6 +40930,20 @@ ${establishmentName}
     }
   });
 
+  // src/modules/livret/spam.ts
+  function defangLinks(text) {
+    const host = (h2) => h2.replace(/\./g, "[.]");
+    return text.replace(/\bhttp(s?):\/\/([^\s/?#]+)/gi, (_all, s, h2) => `hxxp${s}://${host(h2)}`).replace(/(^|[^@a-z0-9./\-\]])((?:[a-z0-9-]+\.)+[a-z]{2,})(?=\/)/gi, (_all, before, h2) => before + host(h2)).replace(/\bwww\./gi, "www[.]");
+  }
+  var LINK, hasLink;
+  var init_spam = __esm({
+    "src/modules/livret/spam.ts"() {
+      "use strict";
+      LINK = /(h(?:tt|xx)ps?:\/\/|www(?:\.|\[\.\])|\b[a-z0-9-]+(?:\.|\[\.\])(?:com|net|org|online|site|xyz|top|info|shop|link|click|live|store|ru|cn|io)\b\/)/i;
+      hasLink = (text) => LINK.test(text);
+    }
+  });
+
   // src/modules/livret/MessagesPanel.tsx
   function formatDate(iso) {
     const d = new Date(iso);
@@ -40816,6 +40957,7 @@ ${establishmentName}
       import_react63 = __require("react");
       init_lucide_react();
       init_publicApi();
+      init_spam();
       import_jsx_runtime49 = __require("react/jsx-runtime");
       FILTERS2 = [
         { id: "new", label: "\xC0 traiter" },
@@ -40823,7 +40965,8 @@ ${establishmentName}
         { id: "guestbook", label: "Livre d'or" },
         { id: "contact", label: "Demandes" },
         { id: "survey", label: "Questionnaires" },
-        { id: "checkin", label: "Pr\xE9-enregistrements" }
+        { id: "checkin", label: "Pr\xE9-enregistrements" },
+        { id: "spam", label: "Spam" }
       ];
       isEmail2 = (s) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.trim());
       isPhone2 = (s) => /^[+0-9 ().-]{6,}$/.test(s.trim());
@@ -40858,6 +41001,11 @@ ${establishmentName}
           setBusy(m.id);
           try {
             await setBookMessagesStatus([m.id], status2);
+            if (status2 === "spam" || m.status === "spam") {
+              await load();
+              onToast(status2 === "spam" ? "Class\xE9 en spam : cet exp\xE9diteur ne vous d\xE9rangera plus." : "Message sorti du spam.");
+              return;
+            }
             setMessages((list4) => {
               const next = (list4 || []).map((x) => x.id === m.id ? { ...x, status: status2 } : x);
               onCount?.(next.filter((x) => x.status === "new").length);
@@ -40870,10 +41018,11 @@ ${establishmentName}
           }
         };
         const list3 = messages || [];
-        const shown = list3.filter((m) => filter === "new" ? m.status === "new" : filter === "all" ? true : m.kind === filter);
+        const inFilter = (m, f) => f === "spam" ? m.status === "spam" : m.status !== "spam" && (f === "new" ? m.status === "new" : f === "all" ? true : m.kind === f);
+        const shown = list3.filter((m) => inFilter(m, filter));
         const averages = (0, import_react63.useMemo)(() => {
           const acc = {};
-          list3.filter((m) => m.kind === "survey").forEach(
+          list3.filter((m) => m.kind === "survey" && m.status !== "spam").forEach(
             (m) => Object.entries(m.ratings).forEach(([id, n]) => {
               const label2 = m.labels[id] || id;
               const key = label2.toLowerCase();
@@ -40884,12 +41033,12 @@ ${establishmentName}
           );
           return Object.values(acc);
         }, [messages]);
-        const surveys = list3.filter((m) => m.kind === "survey").length;
+        const surveys = list3.filter((m) => m.kind === "survey" && m.status !== "spam").length;
         return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "space-y-4", children: [
           /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "bg-white rounded-2xl border border-neutral-200 p-3.5 sm:p-4", children: [
             /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "flex flex-wrap items-center justify-between gap-2", children: [
               /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "flex flex-wrap gap-1.5", children: FILTERS2.map((f) => {
-                const n = f.id === "new" ? list3.filter((m) => m.status === "new").length : f.id === "all" ? list3.length : list3.filter((m) => m.kind === f.id).length;
+                const n = list3.filter((m) => inFilter(m, f.id)).length;
                 return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
                   "button",
                   {
@@ -40946,14 +41095,16 @@ ${establishmentName}
             /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "text-[12px] text-neutral-500", children: list3.length === 0 ? "Aucun message pour le moment. Ils arriveront ici d\xE8s que le livret sera publi\xE9." : "Rien dans cette liste." })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "space-y-2", children: shown.map((m) => {
-            const reply = isEmail2(m.contact) ? `mailto:${encodeURIComponent(m.contact.trim())}?subject=${encodeURIComponent(`${m.subject || "Votre message"} \xB7 ${establishmentName}`)}&body=${encodeURIComponent(
+            const spam = m.status === "spam";
+            const text = defangLinks(m.message);
+            const reply = !spam && isEmail2(m.contact) ? `mailto:${encodeURIComponent(m.contact.trim())}?subject=${encodeURIComponent(`${m.subject || "Votre message"} \xB7 ${establishmentName}`)}&body=${encodeURIComponent(
               `Bonjour${m.name ? " " + m.name : ""},
 
 
 
 ----
 Votre message du ${formatDate(m.at)} :
-${m.message}
+${text}
 `
             )}` : "";
             return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: `bg-white rounded-xl border p-3 ${m.status === "new" ? "border-sy-cad7cd" : "border-neutral-200 opacity-80"}`, children: [
@@ -40977,6 +41128,7 @@ ${m.message}
                       " ",
                       m.subject || "Demande"
                     ] }),
+                    spam && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-red-100 text-red-800", children: "Spam" }),
                     m.guest && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { className: "px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-neutral-100 text-neutral-600 flex items-center gap-0.5", children: [
                       /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Lock, { className: "w-2.5 h-2.5" }),
                       " Lien voyageurs"
@@ -40992,11 +41144,11 @@ ${m.message}
                     /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Mail, { className: "w-3.5 h-3.5" }),
                     " R\xE9pondre"
                   ] }),
-                  !reply && isPhone2(m.contact) && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("a", { href: `tel:${m.contact.replace(/[^0-9+]/g, "")}`, className: "flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-bold rounded-lg border text-sy-325032 bg-white border-sy-cad7cd hover:bg-sy-f4f7f4", children: [
+                  !spam && !reply && isPhone2(m.contact) && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("a", { href: `tel:${m.contact.replace(/[^0-9+]/g, "")}`, className: "flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-bold rounded-lg border text-sy-325032 bg-white border-sy-cad7cd hover:bg-sy-f4f7f4", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Phone, { className: "w-3.5 h-3.5" }),
                     " Appeler"
                   ] }),
-                  m.kind === "guestbook" && m.consent && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
+                  !spam && m.kind === "guestbook" && m.consent && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
                     "button",
                     {
                       type: "button",
@@ -41009,7 +41161,7 @@ ${m.message}
                       ]
                     }
                   ),
-                  m.status !== "published" && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
+                  !spam && m.status !== "published" && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
                     "button",
                     {
                       type: "button",
@@ -41021,6 +41173,20 @@ ${m.message}
                         m.status === "new" ? "Marquer trait\xE9" : "Remettre \xE0 traiter"
                       ]
                     }
+                  ),
+                  m.status !== "published" && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
+                    "button",
+                    {
+                      type: "button",
+                      onClick: () => setStatus2(m, spam ? "new" : "spam"),
+                      disabled: busy === m.id,
+                      "data-spam-button": true,
+                      className: `flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-bold rounded-lg border cursor-pointer disabled:opacity-50 ${spam ? "text-neutral-700 bg-white border-neutral-200 hover:bg-neutral-100" : "text-red-700 bg-white border-red-200 hover:bg-red-50"}`,
+                      children: [
+                        spam ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(RotateCcw, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Ban, { className: "w-3.5 h-3.5" }),
+                        spam ? "Ce n'est pas un spam" : "Spam"
+                      ]
+                    }
                   )
                 ] })
               ] }),
@@ -41029,7 +41195,11 @@ ${m.message}
                 /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "text-neutral-600 truncate", children: m.labels[id] || id }),
                 /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Stars, { n: Number(n) || 0 })
               ] }, id)) }),
-              m.message && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "text-[12px] text-neutral-800 mt-2 whitespace-pre-line break-words", children: m.message })
+              hasLink(m.message) && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("p", { className: "mt-2 flex items-start gap-1.5 p-2 rounded-lg bg-orange-50 border border-orange-200 text-[11px] text-orange-900", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(TriangleAlert, { className: "w-3.5 h-3.5 shrink-0" }),
+                " Ce message contient un lien, volontairement rendu non cliquable. Ne l'ouvrez pas si vous ne connaissez pas l'exp\xE9diteur."
+              ] }),
+              m.message && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "text-[12px] text-neutral-800 mt-2 whitespace-pre-line break-words", children: text })
             ] }, m.id);
           }) })
         ] });
@@ -57527,7 +57697,7 @@ Cliquer pour modifier le tarif` : void 0,
           setLoading(true);
           setError("");
           try {
-            setMessages((await fetchBookMessages()).filter((m) => m.kind === "survey"));
+            setMessages((await fetchBookMessages()).filter((m) => m.kind === "survey" && m.status !== "spam"));
           } catch (err) {
             setError(err?.message || "R\xE9ponses impossibles \xE0 lire.");
           } finally {
